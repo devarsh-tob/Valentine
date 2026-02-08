@@ -1,0 +1,130 @@
+:root {
+    --primary-pink: #ff4d6d;
+    --bg-color: #ffe4e1;
+    --text-color: #d63384;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Hearts Container */
+.heart-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.heart-bg span {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    animation: animate 10s linear infinite;
+    opacity: 0;
+}
+
+@keyframes animate {
+    0% {
+        transform: translateY(-10%) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+h1 {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    position: relative; /* Required for z-index to function */
+    z-index: 1000;      /* Ensure it stays above everything, even the massive button */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Adds depth for visibility */
+    transition: all 0.3s ease;
+    pointer-events: none; /* Allows clicks to pass through to the button behind it */
+}
+
+.card {
+    text-align: center;
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    z-index: 10;
+    width: 90%;
+    max-width: 450px;
+}
+
+.valentine-gif {
+    width: 200px;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+}
+
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* Increased gap for better aesthetics */
+    min-height: 60px;
+}
+
+.btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+.btn-yes {
+    background-color: var(--primary-pink);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+    position: relative;
+    z-index: 10;        /* Keep this lower than the h1 */
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-no {
+    background-color: #ffffff;
+    color: var(--primary-pink);
+    border: 2px solid var(--primary-pink);
+    opacity: 1;
+}
+
+.our-photo {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease-in;
+}
+
+.success-text {
+    color: var(--text-color) !important;
+    text-shadow: none !important; /* Makes it cleaner on the white card */
+    font-size: 1.5rem !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
