@@ -88,7 +88,7 @@ yesBtn.addEventListener('click', () => {
     const card = document.querySelector('.card');
     card.innerHTML = `
         <img src="images/our.jpeg" alt="Our Picture" class="our-photo">
-        <h1 class="success-text">Lifetime Subscription of unlimited hugs and kisses!
+        <h1 class="success-text">Lifetime Subscription of Me!
         😑Don't you dare think about leaving me!! ❤️</h1>
     `;
     
